@@ -1,10 +1,17 @@
 # Installation and Configuration
 
-Launch an EC2 instance with an Ubuntu 16.04 AMI. SSH into the EC2 instance to install JDK, git and Maven. Then clone and build the source code.
+Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing S3 full access. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.
+
 
 ~~~~
 sudo apt-get update
 sudo apt-get install git openjdk-8-jdk maven awscli
+aws s3 mb s3://<your-bucket-name>
+~~~~
+
+Then clone the source code from github. When you build the source code, we automatically upload the final package needed for your Lambda function to your S3 bucket. This action is defined in DEWE.v3/bin/upload.sh. As such, you need to edit this bash script to replace the name of the S3 bucket before building the source code. 
+
+~~~~
 git clone https://github.com/qyjohn/DEWE.v3/
 cd DEWE.v3
 mvn package

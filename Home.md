@@ -2,7 +2,6 @@
 
 Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing S3 full access. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.
 
-
 ~~~~
 sudo apt-get update
 sudo apt-get install git openjdk-8-jdk maven awscli
@@ -19,6 +18,8 @@ cd DEWE.v3
 pico bin/upload.sh
 mvn package
 ~~~~
+
+In the AWS Console, create a Kinesis data stream with 2 shards. Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger
 
 # Generating Montage Workflow Data
 

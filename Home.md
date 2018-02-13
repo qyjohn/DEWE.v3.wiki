@@ -19,7 +19,20 @@ pico bin/upload.sh
 mvn package
 ~~~~
 
-In the AWS Console, create a Kinesis data stream with 2 shards. Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger. In the "Function Code" part, specify the HTTPS URL for the JAR. 
+(1) In the Kinesis console, create a Kinesis data stream "dewev3" with 2 shards. 
+
+(2) In the SQS console, create two SQS queues "dewev3" and "dewev3-ack" and take note of both URL's.
+
+(3) In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
+
+Function Code: "Upload a file from S3"
+Runtime: Java 8
+Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
+
+(4)
+ 
+
+Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger. In the "Function Code" part, specify the HTTPS URL for the JAR. 
 
 The S3 bucket, the Kinesis data stream, the SQS queues, and the Lambda function need to be created in the same AWS region. 
 

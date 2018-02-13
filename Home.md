@@ -14,6 +14,7 @@ Then clone the source code from github. When you build the source code, we autom
 ~~~~
 git clone https://github.com/qyjohn/DEWE.v3/
 cd DEWE.v3
+pico bin/upload.sh
 mvn package
 ~~~~
 

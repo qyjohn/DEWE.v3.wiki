@@ -6,16 +6,31 @@ Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have 
 ~~~~
 sudo apt-get update
 sudo apt-get install git openjdk-8-jdk maven awscli
-aws s3 mb s3://<your-bucket-name>
+aws s3 mb s3://<your-bucket-name> --region us-east-1
 ~~~~
 
 Then clone the source code from github. When you build the source code, we automatically upload the final package needed for your Lambda function to your S3 bucket. This action is defined in DEWE.v3/bin/upload.sh. As such, you need to edit this bash script to replace the name of the S3 bucket before building the source code. 
 
 ~~~~
+cd ~
+git clone https://github.com/qyjohn/Montage
 git clone https://github.com/qyjohn/DEWE.v3/
 cd DEWE.v3
 pico bin/upload.sh
 mvn package
 ~~~~
 
-# 
+# Generating Montage Workflow Data
+
+Run the following commands to generate a 0.10-degree Montage workflow for testing. This will create a folder Montage_0.10 with the required DAG (dag.xml) binaries (bin folder)and input data (workdir folder). If you want to generate bigger workflows, change the "0.10" in the command to a bigger number. For example, using "2.00" will generate a 2.00-degree Montage workflow.
+
+~~~~
+export PATH=$PATH:~/Montage/bin:~/DEWE.v3/bin:.
+generate_montage_input 0.10
+~~~~
+
+Upload the test workflow to your S3 bucket:
+
+~~~~
+aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
+~~~~

@@ -19,7 +19,9 @@ pico bin/upload.sh
 mvn package
 ~~~~
 
-In the AWS Console, create a Kinesis data stream with 2 shards. Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger
+In the AWS Console, create a Kinesis data stream with 2 shards. Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger. In the "Function Code" part, specify the HTTPS URL for the JAR. 
+
+The S3 bucket, the Kinesis data stream, the SQS queues, and the Lambda function need to be created in the same AWS region. 
 
 # Generating Montage Workflow Data
 

@@ -1,6 +1,6 @@
 # Installation and Configuration
 
-Launch an EC2 instance with an Ubuntu 16.04 AMI. Install JDK, git and Maven. Then clone and build the source code.
+Launch an EC2 instance with an Ubuntu 16.04 AMI. SSH into the EC2 instance to install JDK, git and Maven. Then clone and build the source code.
 
 ~~~~
 sudo apt-get update

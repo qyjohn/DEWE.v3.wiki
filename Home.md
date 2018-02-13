@@ -21,7 +21,9 @@ mvn package
 
 (1) In the Kinesis console, create a Kinesis data stream "dewev3" with 2 shards. 
 
-(2) In the SQS console, create two SQS queues "dewev3" and "dewev3-ack" and take note of both URL's.
+(2) In the SQS console, create two SQS Standard Queues "dewev3-job" and "dewev3-ack" and take note of both URL's.
+
+![SQS](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-sqs.png)
 
 (3) In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
 

@@ -19,7 +19,9 @@ pico bin/upload.sh
 mvn package
 ~~~~
 
-(1) In the Kinesis console, create a Kinesis data stream "dewev3" with 2 shards. 
+(1) In the Kinesis console, create a Kinesis Data Stream "dewev3" with 2 shards. 
+
+![Kinesis](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-kinesis.png)
 
 (2) In the SQS console, create two SQS Standard Queues "dewev3-job" and "dewev3-ack" and take note of both URL's.
 

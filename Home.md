@@ -61,3 +61,66 @@ Upload the test workflow to your S3 bucket:
 ~~~~
 aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
 ~~~~
+
+# Local Execution
+
+To execute the workflow in local mode, set localExec=true in config.properties.
+
+~~~~
+jobStream=dewev3
+jobTopic=dewev3_jobs
+longQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-job
+ackQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-ack
+localExec=true
+localPerc=15
+cleanUp=true
+~~~~
+
+Run the workflow scheduler with the following command:
+
+~~~~
+cd DEWE.v3
+java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler <your_bucket_name> Montage_0.10
+~~~~
+
+# Lambda Execution
+
+To execute the workflow in local mode, set localExec=false in config.properties.
+
+~~~~
+jobStream=dewev3
+jobTopic=dewev3_jobs
+longQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-job
+ackQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-ack
+localExec=false
+localPerc=0
+cleanUp=true
+~~~~
+
+Run the workflow scheduler with the following command:
+
+~~~~
+cd DEWE.v3
+java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler <your_bucket_name> Montage_0.10
+~~~~
+
+# Hybrid Execution
+
+To execute the workflow in hybrid mode, set localExec=false and localPerc=20 (or what ever percentage you want) in config.properties.
+
+~~~~
+jobStream=dewev3
+jobTopic=dewev3_jobs
+longQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-job
+ackQueue=https://sqs.us-east-1.amazonaws.com/262492080304/dewev3-ack
+localExec=false
+localPerc=20
+cleanUp=true
+~~~~
+
+Run the workflow scheduler with the following command:
+
+~~~~
+cd DEWE.v3
+java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler <your_bucket_name> Montage_0.10
+~~~~

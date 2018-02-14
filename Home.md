@@ -1,6 +1,6 @@
 # Installation and Configuration
 
-Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing S3 full access. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.
+Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing full access to Kinesis, S3 and SQS. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.
 
 ~~~~
 sudo apt-get update

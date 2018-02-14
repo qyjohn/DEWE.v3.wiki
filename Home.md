@@ -29,9 +29,16 @@ mvn package
 
 (3) In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
 
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-function.png)
+
 Function Code: "Upload a file from S3"
 Runtime: Java 8
 Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
+
+You need to configure the Kinesis stream as the trigger for the Lambda function:
+
+![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger0.png)
+![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger1.png)
 
 (4)
  

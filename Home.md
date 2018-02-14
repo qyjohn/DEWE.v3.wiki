@@ -225,6 +225,87 @@ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkfl
 
 Look at the command output, net.qyjohn.dewev3.worker.LambdaLocalExecutorV2 is now gone because the jobs are executed by the Lambda function.
 
+~~~~
+ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler usyd.qyjohn.net Montage_0.10
+2018-02-14 00:58:13,181 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Parsing workflow definitions...
+2018-02-14 00:58:13,479 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflow -  The workflow does not long-running job definition long.xml.
+2018-02-14 00:58:13,880 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Begin workflow execution.
+2018-02-14 00:58:13,883 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000002:	mProjectPP
+2018-02-14 00:58:14,071 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000001:	mProjectPP
+2018-02-14 00:58:14,085 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000004:	mProjectPP
+2018-02-14 00:58:14,094 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000003:	mProjectPP
+2018-02-14 00:58:14,104 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000006:	mProjectPP
+2018-02-14 00:58:14,116 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000005:	mProjectPP
+2018-02-14 00:58:14,127 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000008:	mProjectPP
+2018-02-14 00:58:14,138 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000007:	mProjectPP
+2018-02-14 00:58:47,824 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000004 is now completed.
+2018-02-14 00:58:47,842 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000003 is now completed.
+2018-02-14 00:58:47,870 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000007 is now completed.
+2018-02-14 00:58:47,871 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000016:	mDiffFit
+2018-02-14 00:58:47,933 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000014:	mDiffFit
+2018-02-14 00:58:49,740 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000002 is now completed.
+2018-02-14 00:58:49,740 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000011:	mDiffFit
+2018-02-14 00:58:49,751 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000012:	mDiffFit
+2018-02-14 00:58:49,883 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000001 is now completed.
+2018-02-14 00:58:49,883 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000009:	mDiffFit
+2018-02-14 00:58:49,893 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000010:	mDiffFit
+2018-02-14 00:58:49,920 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000005 is now completed.
+2018-02-14 00:58:49,920 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000019:	mDiffFit
+2018-02-14 00:58:49,931 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000013:	mDiffFit
+2018-02-14 00:58:49,941 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000015:	mDiffFit
+2018-02-14 00:58:49,965 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000008 is now completed.
+2018-02-14 00:58:49,965 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000017:	mDiffFit
+2018-02-14 00:58:49,976 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000020:	mDiffFit
+2018-02-14 00:58:50,005 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000006 is now completed.
+2018-02-14 00:58:50,006 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000018:	mDiffFit
+2018-02-14 00:58:50,015 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000021:	mDiffFit
+2018-02-14 00:58:52,783 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000014 is now completed.
+2018-02-14 00:58:52,799 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000016 is now completed.
+2018-02-14 00:58:55,444 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000013 is now completed.
+2018-02-14 00:58:55,461 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000011 is now completed.
+2018-02-14 00:58:55,491 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000017 is now completed.
+2018-02-14 00:58:55,511 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000020 is now completed.
+2018-02-14 00:58:56,181 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000015 is now completed.
+2018-02-14 00:58:56,194 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000010 is now completed.
+2018-02-14 00:58:56,205 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000009 is now completed.
+2018-02-14 00:58:56,219 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000012 is now completed.
+2018-02-14 00:58:56,286 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000019 is now completed.
+2018-02-14 00:58:59,856 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000018 is now completed.
+2018-02-14 00:59:00,176 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000021 is now completed.
+2018-02-14 00:59:00,176 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000022:	mConcatFit
+2018-02-14 00:59:02,625 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000022 is now completed.
+2018-02-14 00:59:02,625 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000023:	mBgModel
+2018-02-14 00:59:08,317 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000023 is now completed.
+2018-02-14 00:59:08,317 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000028:	mBackground
+2018-02-14 00:59:08,328 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000027:	mBackground
+2018-02-14 00:59:08,339 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000029:	mBackground
+2018-02-14 00:59:08,350 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000031:	mBackground
+2018-02-14 00:59:08,359 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000030:	mBackground
+2018-02-14 00:59:08,369 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000024:	mBackground
+2018-02-14 00:59:08,378 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000026:	mBackground
+2018-02-14 00:59:08,387 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000025:	mBackground
+2018-02-14 00:59:13,824 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000025 is now completed.
+2018-02-14 00:59:13,837 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000026 is now completed.
+2018-02-14 00:59:13,847 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000028 is now completed.
+2018-02-14 00:59:13,860 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000029 is now completed.
+2018-02-14 00:59:13,875 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000024 is now completed.
+2018-02-14 00:59:13,889 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000030 is now completed.
+2018-02-14 00:59:13,913 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000027 is now completed.
+2018-02-14 00:59:13,925 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000031 is now completed.
+2018-02-14 00:59:13,925 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000032:	mImgtbl
+2018-02-14 00:59:15,431 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000032 is now completed.
+2018-02-14 00:59:15,431 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000033:	mAdd
+2018-02-14 00:59:21,146 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000033 is now completed.
+2018-02-14 00:59:21,147 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000034:	mShrink
+2018-02-14 00:59:23,854 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000034 is now completed.
+2018-02-14 00:59:23,854 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000035:	mJPEG
+2018-02-14 00:59:25,486 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000035 is now completed.
+2018-02-14 00:59:25,492 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Workflow is now completed.
+
+
+Total execution time: 71 seconds.
+~~~~
+
 # Hybrid Execution
 
 To execute the workflow in hybrid mode, set localExec=false and localPerc=20 (or what ever percentage you want) in config.properties.
@@ -247,3 +328,88 @@ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkfl
 ~~~~
 
 Look at the command output, some of the jobs are executed by net.qyjohn.dewev3.worker.LambdaLocalExecutorV2.
+
+~~~~
+ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler usyd.qyjohn.net Montage_0.10
+2018-02-14 01:00:59,575 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Parsing workflow definitions...
+2018-02-14 01:00:59,996 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflow -  The workflow does not long-running job definition long.xml.
+2018-02-14 01:01:00,402 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Begin workflow execution.
+2018-02-14 01:01:00,403 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000002:	mProjectPP
+2018-02-14 01:01:00,548 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000001:	mProjectPP
+2018-02-14 01:01:00,563 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000004:	mProjectPP
+2018-02-14 01:01:00,576 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000003:	mProjectPP
+2018-02-14 01:01:00,587 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000006:	mProjectPP
+2018-02-14 01:01:00,599 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000005:	mProjectPP
+2018-02-14 01:01:00,610 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000008:	mProjectPP
+2018-02-14 01:01:00,624 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000007:	mProjectPP
+2018-02-14 01:01:03,767 [Thread-3] INFO  net.qyjohn.dewev3.worker.LambdaLocalExecutorV2 -  ID000007	mProjectPP
+2018-02-14 01:01:09,155 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000007 is now completed.
+2018-02-14 01:01:10,484 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000004 is now completed.
+2018-02-14 01:01:10,484 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000016:	mDiffFit
+2018-02-14 01:01:10,609 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000003 is now completed.
+2018-02-14 01:01:10,610 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000014:	mDiffFit
+2018-02-14 01:01:10,744 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000001 is now completed.
+2018-02-14 01:01:10,744 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000010:	mDiffFit
+2018-02-14 01:01:10,766 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000006 is now completed.
+2018-02-14 01:01:11,384 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000008 is now completed.
+2018-02-14 01:01:11,384 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000017:	mDiffFit
+2018-02-14 01:01:11,398 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000021:	mDiffFit
+2018-02-14 01:01:11,504 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000005 is now completed.
+2018-02-14 01:01:11,504 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000019:	mDiffFit
+2018-02-14 01:01:11,514 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000018:	mDiffFit
+2018-02-14 01:01:11,526 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000020:	mDiffFit
+2018-02-14 01:01:11,534 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000013:	mDiffFit
+2018-02-14 01:01:11,543 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000015:	mDiffFit
+2018-02-14 01:01:11,576 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000002 is now completed.
+2018-02-14 01:01:11,576 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000009:	mDiffFit
+2018-02-14 01:01:11,585 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000011:	mDiffFit
+2018-02-14 01:01:11,602 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000012:	mDiffFit
+2018-02-14 01:01:11,772 [Thread-4] INFO  net.qyjohn.dewev3.worker.LambdaLocalExecutorV2 -  ID000021	mDiffFit
+2018-02-14 01:01:12,988 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000016 is now completed.
+2018-02-14 01:01:14,081 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000021 is now completed.
+2018-02-14 01:01:16,217 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000010 is now completed.
+2018-02-14 01:01:16,230 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000020 is now completed.
+2018-02-14 01:01:16,242 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000014 is now completed.
+2018-02-14 01:01:16,564 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000018 is now completed.
+2018-02-14 01:01:16,583 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000012 is now completed.
+2018-02-14 01:01:16,604 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000013 is now completed.
+2018-02-14 01:01:17,287 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000017 is now completed.
+2018-02-14 01:01:17,298 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000019 is now completed.
+2018-02-14 01:01:17,311 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000015 is now completed.
+2018-02-14 01:01:17,433 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000009 is now completed.
+2018-02-14 01:01:17,663 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000011 is now completed.
+2018-02-14 01:01:17,663 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000022:	mConcatFit
+2018-02-14 01:01:20,287 [Thread-5] INFO  net.qyjohn.dewev3.worker.LambdaLocalExecutorV2 -  ID000022	mConcatFit
+2018-02-14 01:01:24,183 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000022 is now completed.
+2018-02-14 01:01:24,184 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000023:	mBgModel
+2018-02-14 01:01:29,812 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000023 is now completed.
+2018-02-14 01:01:29,813 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000028:	mBackground
+2018-02-14 01:01:29,830 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000027:	mBackground
+2018-02-14 01:01:29,839 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000029:	mBackground
+2018-02-14 01:01:29,847 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000031:	mBackground
+2018-02-14 01:01:29,855 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000030:	mBackground
+2018-02-14 01:01:29,870 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000024:	mBackground
+2018-02-14 01:01:29,878 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000026:	mBackground
+2018-02-14 01:01:29,887 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000025:	mBackground
+2018-02-14 01:01:31,384 [Thread-4] INFO  net.qyjohn.dewev3.worker.LambdaLocalExecutorV2 -  ID000030	mBackground
+2018-02-14 01:01:35,380 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000030 is now completed.
+2018-02-14 01:01:35,400 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000031 is now completed.
+2018-02-14 01:01:35,417 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000028 is now completed.
+2018-02-14 01:01:35,432 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000024 is now completed.
+2018-02-14 01:01:35,445 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000029 is now completed.
+2018-02-14 01:01:35,459 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000026 is now completed.
+2018-02-14 01:01:35,482 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000027 is now completed.
+2018-02-14 01:01:35,508 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000025 is now completed.
+2018-02-14 01:01:35,508 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000032:	mImgtbl
+2018-02-14 01:01:37,272 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000032 is now completed.
+2018-02-14 01:01:37,273 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000033:	mAdd
+2018-02-14 01:01:43,017 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000033 is now completed.
+2018-02-14 01:01:43,017 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000034:	mShrink
+2018-02-14 01:01:45,957 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000034 is now completed.
+2018-02-14 01:01:45,957 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Dispatching ID000035:	mJPEG
+2018-02-14 01:01:48,530 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  ID000035 is now completed.
+2018-02-14 01:01:48,539 [main] INFO  net.qyjohn.dewev3.manager.LambdaWorkflowScheduler -  Workflow is now completed.
+
+
+Total execution time: 48 seconds.
+~~~~

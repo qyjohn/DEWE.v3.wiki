@@ -40,12 +40,6 @@ You need to configure the Kinesis stream as the trigger for the Lambda function:
 ![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger0.png)
 ![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger1.png)
 
-(4)
- 
-
-Then create a Lambda function with Java 8 runtime. Specify "Amazon Kinesis" as the trigger. In the "Function Code" part, specify the HTTPS URL for the JAR. 
-
-The S3 bucket, the Kinesis data stream, the SQS queues, and the Lambda function need to be created in the same AWS region. 
 
 # Generating Montage Workflow Data
 

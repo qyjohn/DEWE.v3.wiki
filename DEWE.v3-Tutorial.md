@@ -1,3 +1,4 @@
+# Setup and Configuration
 You should be in the N. Virginia region (us-east-1) when you do this tutorial. Make sure that you have "N. Virginia" on the top-right position in your browser. If not, you can select "N. Virginia" from the drop down menu.
 
 ![us-east-1](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-09.png)
@@ -103,20 +104,6 @@ Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
 
 ![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-16.png)
 
-# Generating Montage Workflow Data
-
-Run the following commands to generate a 0.10-degree Montage workflow for testing. This will create a folder Montage_0.10 with the required DAG (dag.xml) binaries (bin folder)and input data (workdir folder). If you want to generate bigger workflows, change the "0.10" in the command to a bigger number. For example, using "2.00" will generate a 2.00-degree Montage workflow.
-
-~~~~
-export PATH=$PATH:~/Montage/bin:~/DEWE.v3/bin:.
-generate_montage_input 0.10
-~~~~
-
-Upload the test workflow to your S3 bucket:
-
-~~~~
-aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
-~~~~
 
 # Local Execution
 

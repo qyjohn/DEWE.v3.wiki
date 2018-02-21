@@ -474,8 +474,8 @@ aws lambda delete-function --function-name dewev3 --region us-east-1
 aws kinesis delete-stream --stream-name dewev3 --region us-east-1
 aws sqs delete-queue --queue-name dewev3-job --region us-east-1
 aws sqs delete-queue --queue-name dewev3-ack --region us-east-1
+instance=`curl http://169.254.169.254/latest/meta-data/instance-id`
+aws ec2 terminate-instances --instance-id $instance --region us-east-1
 ~~~~
-
-Also, terminate your EC2 instance from the EC2 console. 
 
 If you mess up and do not know what goes wrong, you can use this "clean up" procedure to delete everything and get started from the very beginning again.

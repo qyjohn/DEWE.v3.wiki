@@ -78,7 +78,7 @@ cd ~
 aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
 ~~~~
 
-Build the DEWE.v3 workflow execution engine using the following commands:
+Build the DEWE.v3 workflow execution engine using the following commands. This also atutomatically uploads the JAR file to your S3 bucket - assuming that you have correctly specified your bucket name in bin/upload.sh. 
 
 ~~~~
 cd DEWE.v3
@@ -97,10 +97,12 @@ In the Lambda function design UI, click on "Kinesis" from the "Designer" menu. Y
 
 In the "Function Code" panel, use the following configurations and click on the "Save" orange button again.
 
+~~~~
 Function Code: "Upload a file from S3"
 Runtime: Java 8
 S3 Link URL: https://s3.amazonaws.com/<your-bucket-name>/dewev3-1.0-SNAPSHOT.jar
 Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
+~~~~
 
 ![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-16.png)
 

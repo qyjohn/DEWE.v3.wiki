@@ -458,3 +458,16 @@ ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyj
 
 Total execution time: 48 seconds.
 ~~~~
+
+# Cleaning Up
+
+When you are done with the experiments, please make sure that you delete all of the AWS resource you use to avoid further costs. This can be done by running the following scripts:
+
+~~~~
+aws s3 rm --recursive s3://<your-bucket-name> --region us-east-1
+aws s3 rb s3://<your-bucket-name> --region us-east-1
+aws lambda delete-function --function-name dewev3 --region us-east-1
+aws kinesis delete-stream --stream-name dewev3 --region us-east-1
+aws sqs delete-queue --queue-name dewev3-job --region us-east-1
+aws sqs delete-queue --queue-name dewev3-ack --region us-east-1
+~~~~

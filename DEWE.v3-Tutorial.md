@@ -12,7 +12,7 @@ When the EC2 instance enters "" state, SSH into the EC2 instance with username "
 [Connecting to Your Linux Instance Using SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html)
 [Connecting to Your Linux Instance from Windows Using PuTTY](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html)
 
-Once you SSH into your ECE instance, you should be able to see the following environment:
+Once you SSH into your ECE instance, you should be able to see the following environment. Folder **DEWE.v3** contains the DEWE.v3 workflow execution engine. Folder **Montage** contains templates for the Montage workflow. Folder **Montage_0.10** contains a 0.10-degree Montage workflow for demo purposes.
 
 ~~~~
 $ echo $PATH
@@ -22,7 +22,7 @@ $ ls
 DEWE.v3  Montage  Montage_0.10
 ~~~~
 
-Create the Kinesis stream, SQS queues, and S3 bucket needed for your tutorial.
+Create the Kinesis stream, SQS queues, and S3 bucket needed for your tutorial. Please note that you need to replace <your-bucket-name> with the actual bucket name you want to create. 
 
 ~~~~
 aws kinesis create-stream --stream-name dewev3 --shard-count 2 --region us-east-1
@@ -43,9 +43,41 @@ $ aws sqs list-queues --region us-east-1
 }
 ~~~~
 
+Edit ~/DEWE.v3/bin/upload.sh, replace **331982-iad** with the actual name of your S3 bucket. If you are not familiar with Linux, you can use "pico" as your editor. [Basic Pico Commands](https://www.cs.colostate.edu/helpdocs/pico.html) provides some getting started tutorial for the pico editor. In short, you use CTRL+s to save your changes and CTRL+x to exit the editor. 
 
+~~~~
+cd ~/DEWE.v3
+pico bin/upload.sh
+~~~~
 
-(3) In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
+The updated file should look something like this:
+
+~~~~
+#!/bin/bash
+aws s3 cp target/dewev3-1.0-SNAPSHOT.jar s3://<your-bucket-name>/ --region us-east-1
+echo https://s3.amazonaws.com/<your-bucket-name>/dewev3-1.0-SNAPSHOT.jar
+~~~~
+
+Edit ~/DEWE.v3/config.properties, replace both **longQueue** and **ackQueue** with the results from your "aws sqs list-queues --region us-east-1" command.
+
+~~~~
+jobStream=dewev3
+jobTopic=dewev3_jobs
+longQueue=https://queue.amazonaws.com/137834070286/dewev3-job
+ackQueue=https://queue.amazonaws.com/137834070286/dewev3-ack
+localExec=true
+localPerc=15
+cleanUp=true
+~~~~
+
+Upload the 0.10-degree Montage workflow to your S3 bucket:
+
+~~~~
+cd ~
+aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
+~~~~
+
+In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
 
 ![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-function.png)
 

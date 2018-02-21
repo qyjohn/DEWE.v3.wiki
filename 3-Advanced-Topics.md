@@ -32,6 +32,8 @@ cd ~/DEWE.v3
 mvn package
 ~~~~
 
+You might be able to change the job dispatch behavior so that jobs with precedence dependencies can be grouped together. This might allow them to be processed in a single batch in the Lambda function.
+
 # Changing the local job handler
 
 The source code for the local job handler can be found in LambdaLocalExecutorV2.java under the src/main/java/net/qyjohn/dewev3/worker folder. When you modify the source code, use the following command to compile it again:
@@ -40,6 +42,12 @@ The source code for the local job handler can be found in LambdaLocalExecutorV2.
 cd ~/DEWE.v3
 mvn package
 ~~~~
+
+You might change the following aspects on the local job handler:
+
+* Number of concurrently running threads
+* Data download behavior
+* Data upload behavior
 
 # Changing the Lambda job handler
 
@@ -50,3 +58,12 @@ cd ~/DEWE.v3
 mvn package
 ~~~~
 
+You might change the following aspects on the Lambda job handler:
+
+* Number of concurrently running threads
+* Data download behavior
+* Data upload behavior
+
+# References
+
+Qingye Jiang, Young Choon Lee, Albert Y. Zomaya, “Serverless Execution of Scientific Workflows”, The 15th International Conference on Service-Oriented Computing (ICSOC 2017), 2017.11, Malaga, Spain, 2017.11

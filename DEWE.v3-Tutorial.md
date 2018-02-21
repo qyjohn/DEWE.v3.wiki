@@ -1,4 +1,5 @@
 # Setup and Configuration
+
 You should be in the N. Virginia region (us-east-1) when you do this tutorial. Make sure that you have "N. Virginia" on the top-right position in your browser. If not, you can select "N. Virginia" from the drop down menu.
 
 ![us-east-1](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-09.png)
@@ -474,3 +475,7 @@ aws kinesis delete-stream --stream-name dewev3 --region us-east-1
 aws sqs delete-queue --queue-name dewev3-job --region us-east-1
 aws sqs delete-queue --queue-name dewev3-ack --region us-east-1
 ~~~~
+
+Also, terminate your EC2 instance from the EC2 console. 
+
+If you mess up and do not know what goes wrong, you can use this "clean up" procedure to delete everything and get started from the very beginning again.

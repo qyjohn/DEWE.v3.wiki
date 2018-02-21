@@ -1,5 +1,3 @@
-# AWS Account and AWS Educate
-
 If you do not have an AWS account yet, you need to register an AWS account first.
 
 * [Register AWS Account](https://aws.amazon.com)
@@ -7,8 +5,6 @@ If you do not have an AWS account yet, you need to register an AWS account first
 If you are a university educator or student, you can link your AWS account to the AWS Educate program. For educators, the AWS Educate program gives you $200 in AWS credits per educator (at member institutions) or $75 in AWS credits per educator (at non-member institutions). For students, teh AWS Educate program gives you $100 in credits at member institutions or $40 in credits at non-member institutions.
 
 * [Join AWS Educate](https://aws.amazon.com/education/awseducate/)
-
-# Create an IAM Role
 
 STEP 1 - Go to the IAM Console by typing "IAM" in the AWS Console and select "IAM" from the drop down list.
 

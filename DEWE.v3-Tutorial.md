@@ -1,29 +1,49 @@
-Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing full access to Kinesis, S3 and SQS. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.
+You should be in the N. Virginia region (us-east-1) when you do this tutorial. Make sure that you have "N. Virginia" on the top-right position in your browser. If not, you can select "N. Virginia" from the drop down menu.
+
+![us-east-1](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-09.png)
+
+In the EC2 Console, launch an EC2 instance using the "DEWE.v3 Demo" AMI. This can be done by clicking on the "Launch Instance" blue button, then search for "DEWE.v3" in the "Community AMIs" tab. Select t2.micro as the initial instance type. You should give the EC2 instance a public IP address (Auto-assign Public IP: Enable), and associate the "dewev3" IAM Role with it (IAM role: dewev3).
+
+![us-east-1](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-10.png)
+![us-east-1](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-11.png)
+
+When the EC2 instance enters "" state, SSH into the EC2 instance with username "ubuntu". If you do not know how to SSH into your EC2 instance, please refer to the following AWS documentation:
+
+[Connecting to Your Linux Instance Using SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AccessingInstancesLinux.html)
+[Connecting to Your Linux Instance from Windows Using PuTTY](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/putty.html)
+
+Once you SSH into your ECE instance, you should be able to see the following environment:
 
 ~~~~
-sudo apt-get update
-sudo apt-get install git openjdk-8-jdk maven awscli
+$ echo $PATH
+/home/ubuntu/bin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/ubuntu/Montage/bin:/home/ubuntu/DEWE.v3/bin:.
+
+$ ls
+DEWE.v3  Montage  Montage_0.10
+~~~~
+
+Create the Kinesis stream, SQS queues, and S3 bucket needed for your tutorial.
+
+~~~~
+aws kinesis create-stream --stream-name dewev3 --shard-count 2 --region us-east-1
+aws sqs create-queue --queue-name dewev3-job --region us-east-1
+aws sqs create-queue --queue-name dewev3-ack --region us-east-1
 aws s3 mb s3://<your-bucket-name> --region us-east-1
 ~~~~
 
-Then clone the source code from github. When you build the source code, we automatically upload the final package needed for your Lambda function to your S3 bucket. This action is defined in DEWE.v3/bin/upload.sh. As such, you need to edit this bash script to replace the name of the S3 bucket before building the source code. 
+Get the SQS queue URLs using the following command. You should have something similar to the following:
 
 ~~~~
-cd ~
-git clone https://github.com/qyjohn/Montage
-git clone https://github.com/qyjohn/DEWE.v3/
-cd DEWE.v3
-pico bin/upload.sh
-mvn package
+$ aws sqs list-queues --region us-east-1
+{
+    "QueueUrls": [
+        "https://queue.amazonaws.com/xxxxxxxxxxxx/dewev3-ack", 
+        "https://queue.amazonaws.com/xxxxxxxxxxxx/dewev3-job"
+    ]
+}
 ~~~~
 
-(1) In the Kinesis console, create a Kinesis Data Stream "dewev3" with 2 shards. 
 
-![Kinesis](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-kinesis.png)
-
-(2) In the SQS console, create two SQS Standard Queues "dewev3-job" and "dewev3-ack" and take note of both URL's.
-
-![SQS](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-sqs.png)
 
 (3) In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
 

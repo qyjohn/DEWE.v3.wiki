@@ -77,19 +77,31 @@ cd ~
 aws s3 cp --recursive Montage_0.10 s3://<your-bucket-name>/Montage_0.10/ --region us-east-1
 ~~~~
 
-In the Lambda console, create a Lambda function with Java 8 runtime with "Author from Scratch". 
+Build the DEWE.v3 workflow execution engine using the following commands:
 
-![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-function.png)
+~~~~
+cd DEWE.v3
+mvn package
+~~~~
+
+In the Lambda console, create a Lambda function with "Java 8" runtime with "Author from Scratch". Choose "Choose an existing role" and then select "dewev3" from a list of exiting roles. Then click on "Create function" to create the Lambda function. 
+
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-12.png)
+
+In the Lambda function design UI, click on "Kinesis" from the "Designer" menu. You will see the Kinesis icon being added to the main pane, with "Configuration required" in blue. Scroll down to "Configure triggers" and select "dewev3" as the Kinesis stream, set the batch size to 10, and TRIM_HORIZON as the starting position. Then click on the "Add" button to add the trigger. After that, click on the "Save" orange button to save the changes.
+
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-13.png)
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-14.png)
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-15.png)
+
+In the "Function Code" panel, use the following configurations and click on the "Save" orange button again.
 
 Function Code: "Upload a file from S3"
 Runtime: Java 8
+S3 Link URL: https://s3.amazonaws.com/<your-bucket-name>/dewev3-1.0-SNAPSHOT.jar
 Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
 
-You need to configure the Kinesis stream as the trigger for the Lambda function:
-
-![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger0.png)
-![Trigger](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-trigger1.png)
-
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-16.png)
 
 # Generating Montage Workflow Data
 

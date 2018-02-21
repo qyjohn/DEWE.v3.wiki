@@ -17,6 +17,36 @@ aws s3 cp --recursive Montage_0.20 s3://<your-bucket-name>/Montage_0.20/ --regio
 Run the following command to execute the 0.20-degree Montage workflow:
 
 ~~~~
-cd DEWE.v3
+cd ~/DEWE.v3
 java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.manager.LambdaWorkflowScheduler <your_bucket_name> Montage_0.20
 ~~~~
+
+# Changing the job dispatch algorithm
+
+The source code for the job dispatch algorithm can be found in LambdaWorkflowScheduler.java under the src/main/java/net/qyjohn/dewev3/manager folder. In short, there is an initial dispatch at the very beginning in the initialDispatch() method, sending all jobs that are eligible to run to the queue. Subsequent job dispatch is handled in the setJobAsComplete(String id) method.
+
+When you modify the source code, use the following command to compile it again:
+
+~~~~
+cd ~/DEWE.v3
+mvn package
+~~~~
+
+# Changing the local job handler
+
+The source code for the local job handler can be found in LambdaLocalExecutorV2.java under the src/main/java/net/qyjohn/dewev3/worker folder. When you modify the source code, use the following command to compile it again:
+
+~~~~
+cd ~/DEWE.v3
+mvn package
+~~~~
+
+# Changing the Lambda job handler
+
+The source code for the Lambda job handler can be found in LambdaHandlerBase.java under the src/main/java/net/qyjohn/dewev3/worker folder. When you modify the source code, use the following command to compile it again:
+
+~~~~
+cd ~/DEWE.v3
+mvn package
+~~~~
+

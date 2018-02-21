@@ -8,6 +8,56 @@ If you are a university educator or student, you can link your AWS account to th
 
 * [Join AWS Educate](https://aws.amazon.com/education/awseducate/)
 
+# Create an IAM Role
+
+STEP 1 - Go to the IAM Console by typing "IAM" in the AWS Console and select "IAM" from the drop down list.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-01.png)
+
+STEP 2 - Click on "Roles" from the left hand side menu and then the "Create role" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-02.png)
+
+STEP 3 - Select "AWS service" -> "EC2" -> "EC2 - Allows EC2 instances to call AWS services on your behalf", then click on the "Next: Permissions" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-03.png)
+
+STEP 4 - Select "AdministratorAccess" from the list of policy names, then click on the "Next: Review" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-04.png)
+
+STEP 5 - Enter "dewev3" for as the role name and "IAM Role for DEWE.v3 Demo" ad the role description, then click on the "Create role" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-05.png)
+
+STEP 6- In the IAM role list, click on "dewev3", the IAM role we just created.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-06.png)
+
+STEP 7 - Click on the "Trusted relationships" tab, click on the "Edit trusted relationship" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-07.png)
+
+STEP 8 - In the text editor, enter the following policy and click on the "Update Trust Policy" blue button.
+
+![IAM Role](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-08.png)
+
+~~~~
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "ec2.amazonaws.com",
+        "Service": "lambda.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+~~~~
+
 # Installation and Configuration
 
 Launch an EC2 instance with an Ubuntu 16.04 AMI. The EC2 instance needs to have an IAM Role associate with it, allowing full access to Kinesis, S3 and SQS. SSH into the EC2 instance to install JDK, git, Maven, and the AWS CLI. Create an S3 bucket to store the package needed for your Lambda function.

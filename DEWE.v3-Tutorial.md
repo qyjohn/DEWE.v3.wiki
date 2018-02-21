@@ -106,6 +106,9 @@ Handler: net.qyjohn.dewev3.worker.LambdaHandlerBase::deweHandler
 
 ![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-16.png)
 
+In the "Basic Settings" panel, set the Memory (MB) to 1024 MB and Timeout to 5 minutes and 0 second. Click on the "Save" orange button again to save your changes.
+
+![Function](https://s3.amazonaws.com/usyd.qyjohn.net/imgs/dewev3-aws-17.png)
 
 # Local Execution
 

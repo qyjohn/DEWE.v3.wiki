@@ -251,6 +251,17 @@ ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyj
 Total execution time: 45 seconds.
 ~~~~
 
+# Cluster Execution
+
+Launch one or more EC2 instances with the same AMI as the worker nodes. Modify config.properties on this EC2 instance so that it is the same as the previous EC2 instance (management node).
+
+On the worker nodes, start the local job handler:
+
+~~~~
+cd ~/DEWE.v3
+ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.worker.LambdaLocalWorkerV2
+~~~~
+
 # Lambda Execution
 
 To execute the workflow in local mode, set localExec=false in config.properties.

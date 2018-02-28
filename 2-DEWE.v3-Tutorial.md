@@ -262,6 +262,8 @@ cd ~/DEWE.v3
 ubuntu@ip-10-0-0-76:~/DEWE.v3$ java -cp target/dewev3-1.0-SNAPSHOT.jar:. net.qyjohn.dewev3.worker.LambdaLocalWorkerV2
 ~~~~
 
+Start the workflow execution from the management node. The worker nodes will be able to receive jobs for execution.
+
 # Lambda Execution
 
 To execute the workflow in local mode, set localExec=false in config.properties.
